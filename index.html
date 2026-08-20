@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VidMask — blur one region across your whole video</title>
+<meta name="description" content="Free, no-upload, in-browser tool to draw a rectangle over a video watermark and blur/pixelate/crop just that region for the entire video." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>VidMask</h1>
+    <p class="tagline">Draw a box over the watermark. Blur just that region. Export. 100% in your browser — nothing is ever uploaded.</p>
+  </header>
+
+  <main>
+    <section id="drop-section" class="panel">
+      <label for="fileInput" id="dropZone">
+        <span>Click to choose a video, or drag &amp; drop it here</span>
+        <input type="file" id="fileInput" accept="video/*" />
+      </label>
+    </section>
+
+    <section id="editor" class="panel hidden">
+      <div class="stage">
+        <video id="video" muted playsinline></video>
+        <canvas id="overlay"></canvas>
+      </div>
+
+      <div class="controls">
+        <div class="control-row">
+          <label>Effect:
+            <select id="effectSelect">
+              <option value="pixelate">Pixelate (mosaic)</option>
+              <option value="blur">Blur</option>
+              <option value="black">Solid black box</option>
+            </select>
+          </label>
+          <label>Intensity:
+            <input type="range" id="intensity" min="1" max="10" value="6" />
+          </label>
+        </div>
+
+        <div class="control-row">
+          <button id="playPauseBtn" type="button">Play / Pause</button>
+          <button id="clearRectBtn" type="button">Clear rectangle</button>
+          <span id="rectInfo" class="hint">Draw a rectangle on the video above.</span>
+        </div>
+
+        <div class="control-row">
+          <button id="exportBtn" type="button" disabled>Export masked video (.webm)</button>
+          <span id="exportStatus" class="hint"></span>
+        </div>
+
+        <div class="control-row">
+          <a id="downloadLink" class="hidden" download="vidmask-output.webm">Download processed video</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel about">
+      <h2>How it works</h2>
+      <ol>
+        <li>Pick a local video file. It never leaves your device.</li>
+        <li>Drag a rectangle over the watermark (or any region) you want masked.</li>
+        <li>Choose pixelate, blur, or a solid black box, and an intensity.</li>
+        <li>Hit export — VidMask redraws every frame onto a canvas with the
+        effect applied only inside your rectangle, and records the canvas
+        with <code>MediaRecorder</code> straight to a downloadable
+        <code>.webm</code> file.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>No account. No server. No paid APIs. <a href="https://github.com/Nabhyaraj-Sonagara-Vibe/vidmask" target="_blank" rel="noopener">Source on GitHub</a></p>
+  </footer>
+
+  <script src="region.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
